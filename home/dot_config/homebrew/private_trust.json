@@ -1,0 +1,9 @@
+{
+  "trustedtaps": [
+    "busser/tap",
+    "common-fate/granted",
+    "hashicorp/tap",
+    "microsoft/git",
+    "minamijoyo/tfupdate"
+  ]
+}

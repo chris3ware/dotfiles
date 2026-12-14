@@ -1,0 +1,45 @@
+[alias]
+    dlog = "!f() { GIT_EXTERNAL_DIFF=difft git log -p --ext-diff $@; }; f"
+{{- if eq .chezmoi.hostname "chris3ware-mac" }}
+[commit]
+	gpgsign = true
+{{- end }}
+[core]
+	editor = code --wait
+	excludesfile = {{ .chezmoi.homeDir }}/.config/git/.gitignore_global
+[credential "https://github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+[diff]
+    external = difft
+[ghq]
+	root = {{ .chezmoi.homeDir }}/Developer
+[fetch]
+	prune = true
+{{- if eq .chezmoi.hostname "chris3ware-mac" }}
+[gpg]
+	format = ssh
+[gpg "ssh"]
+  	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+{{- end }}
+[init]
+	defaultBranch = main
+[merge]
+	conflictStyle = zdiff3
+[pager]
+	branch = false
+[pull]
+	ff = only
+[push]
+	default = simple
+	followTags = true
+	autoSetupRemote = true
+{{- with (get .machines .chezmoi.hostname) }}
+[user]
+    name = {{ .github_username | quote }}
+    email = {{ .github_email | quote }}
+	signingkey = {{ .github_signing_key | quote }}
+{{- end }}

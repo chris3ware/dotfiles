@@ -1,0 +1,28 @@
+packages:
+  darwin:
+    brews:
+      - atuin
+      - bash
+      - bat
+      - coreutils
+      - difftastic
+      - eza
+      - fd
+      - fzf
+      - gh
+      - ghq
+      - git
+      - gnu-sed
+      - jq
+      - less
+      - mise
+      - nano
+      - ripgrep
+      - tree
+      # Required for mise completions
+      - usage
+      - zoxide
+    casks:
+      - font-meslo-for-powerlevel10k
+      - font-nunito-sans
+      - gitify
