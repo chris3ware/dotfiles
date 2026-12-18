@@ -2,7 +2,7 @@
 
 chris3ware's dotfiles, managed with [chezmoi](https://www.chezmoi.io).
 
-> [!TIP]
+> [!NOTE]
 > Add machines configuration in `home/.chezmoidata.toml`. Update the hostname if desired prior to installation
 
 ## Requirements
@@ -22,3 +22,6 @@ This command will run `install.sh` which will:
 3. Prompt for `age` passphrase to decrypt protected files
 4. Store chezmoi state in `~/.local/state/chezmoi/chezmoistate.boltdb`
 5. Apply dotfiles, install the minimal Homebrew packages and casks needed for the terminal to look and behave as expected (listed in `home/.chezmoidata/packages.yaml`) and run `mise bootstrap`
+
+> [!TIP]
+> Run `czu`, an alias for `chezmoi update --use-builtin-age true`, to fetch and apply dotfile updates.
